@@ -19,7 +19,7 @@ MyMod/
 First, pick a character you would like to make playable and then find the character you would like that one to imitate. In this example I will be using `Haagen` who will be imitating `Blank`. Launch HadesWorkshop and go to the `Party` -> `Stats` section
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image1.png" alt="PartyStat">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image1.png" alt="PartyStat">
 </p>
 
 Make note the last ID is for `Beatrix` which is `11`. `Right Click` on `Blank` and select `Add`. `Base` refers to what base model you want to copy, and the ID is for how the character will be recognized which here is `12`. You can change the `Default Name` if you would like, but it will be later defined in the `DictionaryPatch.txt`. Set some commands and initial equipment for the character to use, and make sure to add those items also to the `Equipments` section so the character can actually use them.
