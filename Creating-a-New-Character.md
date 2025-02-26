@@ -28,7 +28,7 @@ Make note the last ID is for `Beatrix` which is `11`. `Right Click` on `Blank` a
 Select the `Change Advanced Parameters` and you will see the setup Blank has, has been copied over to this new section. For now change the `Model` and `Trance Model` to `Pluto KnightA` which is `Haagen` then hit okay, then relaunch the `Change Advanced Parameters`. You will see the `Battle Animations` on the right is empty. In the image below there are several fields we have to adjust.
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image2.png" alt="ChangeAdvancedParameters">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image2.png" alt="ChangeAdvancedParameters">
 </p>
 
 **Name Keyword:** `HAGN`  <--- This can be whatever you want it to
@@ -101,7 +101,7 @@ Enable your mod and when you load into your save and either go into `Form Party`
   2. Select `Advanced` then `Model Viewer`
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image3.png" alt="Model Viewer">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image3.png" alt="Model Viewer">
 </p>
 
   3. Find your two models
@@ -121,13 +121,13 @@ Enable your mod and when you load into your save and either go into `Form Party`
   4. On Haagen's model Anim 1/24 (T-Pose), Press `B` to show the bones and zoom in/out to where you can see all the bones properly and take a screenshot for later use, then press `E` and your Text Editor should open providing you with the `Bone hierarchy` and the `ExportPath`
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image4.png" alt="ExportAnim">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image4.png" alt="ExportAnim">
 </p>
 
   5. Make sure to copy the `Bone hierarchy` to a separate notepad with the characters name; Do the same with Blank (T-Pose) and then add a final section called `Haagen into Blank` with `Blank's` `Bone hierarchy` there as well. In the end it should look like below:
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image5.png" alt="BoneStructure">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image5.png" alt="BoneStructure">
 </p>
 
 ## Identifying Bones 
@@ -150,20 +150,20 @@ bone000/bone001/bone005/bone006/bone007/bone008/bone009
 He has more bones but ultimately it also leads to his left arm. We will talk more about extra bones later.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image6.png" alt="Models">
+<img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image6.png" alt="Models">
 </p>
 
 It is good to then label the sections of where the `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg`, and `Head` ends for each character. Some characters also have additional bones, like weapon bones, Zidane's `Tail`, Garnets' `Ponytail` and/or `Pendant`. for Blank and a lot of main cast characters, he also has weapon bones `bone009` & `bone014` and a head bone `bone004`. Example below of Labeling the bones.
 
 <p align="center">
-  <img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image7.png" alt="BoneStructureLabeled">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image7.png" alt="BoneStructureLabeled">
 </p>
 
 What is next is to copy over the same paths of Haagen's bones into Blank'. For example Haagen's bone path for his `Right Arm` needs to be pasted over the same path as Blank' `Right Arm`, but since Blank' `Right Arm` has 5 paths starting at `bone002` to the ending `bone006` compared to Haagen's 4 paths starting at `bone008` to the ending `bone011` we will need to delete 1 lines from there, keeping the line breaks in there (This is very important).
 What you end up with is below. The reason why blank line breaks are needed are to follow the same path, but you are telling Haagen to not use that bone path. Deleting the line break will warp results.
 
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image8.png" alt="BoneStructureModified">
+<img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image8.png" alt="BoneStructureModified">
 </p>
 
 ## Exporting the Animation & Configuring the DictionaryPatch
@@ -235,7 +235,7 @@ This order of Animation follows `Hades Workshop's` order to avoid confusion (see
 
 Relaunch Model Viewer and go to `Blank` model again and find his idle battle stance you would see in game which is `ANH_MAIN_B0_015_000` and Press `E` which should open your text editor with his `bone hierarchy` like we did earlier, except this time we want to take our new bone pattern that we did earlier and paste it over his bones and also change the Export path to our new location. Be sure to change the animation to something that you can understand. For example, `ANH_SUB_F0_SSB_BTL_ATKTONORMAL.anim` or `ANH_SUB_F0_SSB_BTL_JUMPBACK2.anim`
 <p align="center">
-<img src="https://gitlab.com/warpededge-game-projects/ffix-mod-stuff/-/raw/main/Examples/Image9.png" alt="ExportAnimModified">
+<img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/Image9.png" alt="ExportAnimModified">
 </p>
 
 Save the file, then go back to the model viewer and press `E` again and it should save the animation file to the location `MyMod\StreamingAssets\Assets\Resources\Animations\5488\25466.anim`. You then open your `DictionaryPatch.txt` file and adjust 
