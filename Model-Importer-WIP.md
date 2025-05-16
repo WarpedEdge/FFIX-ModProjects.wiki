@@ -20,7 +20,7 @@ As stated in the PR weapons follow a specific naming format and path they need t
 We are going to grab our .fbx and the texture (typically .png) and open Blender. I will be using a Shuriken model from Dissidia Final Fantasy Opera Omnia (DFFOO) because it also has the bone in a weird spot.
 
 <p align="center">
-  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/WeaponModelPick.png" alt="Shuriken">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/ModelImporter/WeaponModelPick.png" alt="Shuriken">
 </p>
 
 ### Steps
@@ -28,7 +28,7 @@ We are going to grab our .fbx and the texture (typically .png) and open Blender.
 1. Open Blender and delete all scenes
 
 <p align="center">
-  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/BlenderSceneDelete.gif" alt="Blender Scene Delete">
+  <img src="https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/ModelImporter/BlenderSceneDelete.gif" alt="Blender Scene Delete">
 </p>
 
 
