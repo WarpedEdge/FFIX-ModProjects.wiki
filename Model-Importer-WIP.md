@@ -7,7 +7,6 @@ This document will further demonstrate the process and provide useful tips to al
 
 ## Pre-Requisites
 * Blender
-* Legit copy of the game
 * Items with FBX format for importing (The game only supports currently FBX Binary and ASCII)
     *  If it is in a different format like XPS or any other, you will need to first convert it to FBX
 
