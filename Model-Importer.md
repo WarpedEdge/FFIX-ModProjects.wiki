@@ -71,4 +71,5 @@ We are going to grab our .fbx and the texture (typically .png) and open Blender.
 
 3. If importing a weapon that seems to be off centered another good way of just getting the object centered is to select all parts of it and hit `F3` and type `Geometry to Origin`
 
+4. If your rotation seems off you need to use `F3` and `Origin to Geometry` which should center it better, but if you need to manually move it, you need to toggle `Ctrl + .` then `G` to grab and move it to where you want the rotation axis to be, then when done toggle it back off.
 ## Model Importing (WIP)
