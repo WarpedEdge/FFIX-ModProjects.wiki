@@ -31,7 +31,7 @@ We are going to grab our .fbx and the texture (typically .png) and open Blender.
 
 ![Blender Scene Delete](https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/ModelImporter/BlenderSceneDelete.gif?raw=true)
 
-2. Import FBX and make sure to save it as a .blend file. Once you save it make sure you go to `File > External Data > Make Paths Relative` and watch the bottom and if it says an item changed it means it was using absolute path which would make it not work for other people that use your mod
+2. Import FBX
 
 ![Import Weapon Model](https://github.com/WarpedEdge/ffix-mod-projects/blob/main/WikiFiles/ModelImporter/ImportWeaponModel.gif?raw=true)
 
