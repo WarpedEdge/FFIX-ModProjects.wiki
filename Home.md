@@ -7,4 +7,4 @@ Welcome to the ffix-mod-projects wiki!
 
 ## FernyFer's Documents
 
-- [Enemy AI Scripting](InsertURLHere)
+- [Enemy AI Scripting](https://github.com/WarpedEdge/ffix-mod-projects/wiki/Enemy-AI-Scripting)
