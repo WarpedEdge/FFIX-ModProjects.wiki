@@ -1,8 +1,8 @@
-## WarpedEdge's Documents
-
+WarpedEdge's Documents
+---
 * [[Creating a new Character]]
 * [[Model Importer]]
 
-## FernyFer's Documents
-
+FernyFer's Documents
+---
 * [[Enemy AI Scripting]]
