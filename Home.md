@@ -7,4 +7,4 @@ Welcome to the ffix-mod-projects wiki!
 
 ## FernyFer's Documents
 
-- [InsertNameHere](InsertURLHere)
+- [Enemy AI Scripting](InsertURLHere)
