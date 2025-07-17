@@ -3,8 +3,8 @@ Welcome to the ffix-mod-projects wiki!
 ## WarpedEdge's Documents
 
 - [[Creating a new Character]]
-- [Model Importer](https://github.com/WarpedEdge/ffix-mod-projects/wiki/Model-Importer)
+- [[Model Importer]]
 
 ## FernyFer's Documents
 
-- [Enemy AI Scripting](https://github.com/WarpedEdge/ffix-mod-projects/wiki/Enemy-AI-Scripting)
+- [[Enemy AI Scripting]]
