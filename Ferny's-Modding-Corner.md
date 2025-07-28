@@ -20,6 +20,20 @@ Here is an example of stealable items. From LEFT to RIGHT, the RIGHT entry is th
 StealItems: 255 255 255 25023
 StealItemRates: 0 0 0 256
 
-**Battle Patch - Adding CUSTOM STATUS effects to enemy attacks **
+**Battle Patch - Adding CUSTOM STATUS effects to enemy attacks**
 
-In Hades Workshop, you can't have enemies apply new custom status effects, so you have to do this via the `Battle Patch`. First, you must create the status effect: [https://github.com/Albeoris/Memoria/wiki/Modding-status-effects](Status Effect Modding) 
+In Hades Workshop, you can't have enemies apply new custom status effects, so you have to do this via the `Battle Patch`. 
+
+* First, you must create the status effect: [Status Effect Modding Wiki](https://github.com/Albeoris/Memoria/wiki/Modding-status-effects) 
+* Second, you add the status effect to the `StatusSets.csv`
+* Third, you use the following code to attach the status effect to an enemy attack: `AddStatusNo: X` - where X is the ID of the status you added to the `StatusSets.csv`. For example, in the entry below, during the Black Waltz 2 fight (battle ID 294 in Hades Workshop), I made his `FIRE` spell, which is attack ID `0`, add a new custom status I created called `Burn`. `Burn` is ID# 1017 in `StatusSets.csv`.
+
+`// Black Waltz II` < --- This is commented out by the //
+
+`== Battle: 294 ==` <--- This is the Battle ID in Hades Workshop
+
+`= Attack: 0 =` <--- This is the attack ID in Hades Workshop
+
+`AddStatusNo: 1017` <--- This is the code that applies the status effect to his attack
+
+Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
