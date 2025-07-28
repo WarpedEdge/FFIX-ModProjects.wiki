@@ -9,6 +9,7 @@ I'm going to be sharing tons of random bits of information I've learned while cr
 `SetTextVariable( 0, X)` - Used for the text popup window when receiving an item, where X is the item ID in Hades Workshop.
 
 ## **Battle Patch - Stealable Items and Enemy Item Drops**
+[Battle Patch Wiki](https://github.com/Albeoris/Memoria/wiki/Battle-Patch)
 
 When adding new custom items to enemy drops via `Battle Patch` you can only have 2 drops total. No idea why this is a limitation, but it is.
 
