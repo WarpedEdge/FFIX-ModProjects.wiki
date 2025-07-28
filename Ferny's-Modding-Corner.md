@@ -38,3 +38,15 @@ In Hades Workshop, you can't have enemies apply new custom status effects, so yo
 `AddStatusNo: 1017` <--- This is the code that applies the status effect to his attack
 
 Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
+
+## **Ability Features**
+[Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
+
+This is how you reference a `Custom Status` via Ability Features: `BattleStatus_CustomStatusX` - where X is the ID of the custom status.
+
+`CheckAnyStatus(TargetCurrentStatus, BattleStatus_CustomStatus24)` - Checks to see if the TARGET is currently inflicted with `CustomStatus24`
+`CheckAnyStatus(CasterCurrentStatus, BattleStatus_CustomStatus22)` - Checks to see if the CASTER is currently inflicted with `CustomStatus22`
+`RemoveStatuses(TargetCurrentStatus, BattleStatus_Shell, BattleStatus_CustomStatus15)` - Removes `Shell` and `CustomStatus15` from the TARGET.
+`CombineStatuses(TargetCurrentStatus, BattleStatus_Regen, BattleStatus_CustomStatus5)` - Applies `Regen` and `CustomStatus5` to the TARGET.
+
+`TargetCurrentStatus` and `CasterCurrentStatus` are interchangeable in these examples, depending on if you are trying to apply the status to the CASTER or your TARGET.
