@@ -1,6 +1,6 @@
 I'm going to be sharing tons of random bits of information I've learned while creating my **Ferny Fantasy IX** gameplay overhaul mod. From creating new status effects, adding new icons to the game, and full on coding enemy AI.
 
-**Field Script for adding custom new items to treasure chests and events:**
+## **Field Script for adding custom new items to treasure chests and events:**
 
 `AddItem( ConvertKeyItemId(X), 1 )` - Adds a new KEY ITEM, where X is the item ID in Hades Workshop.
 
@@ -8,7 +8,7 @@ I'm going to be sharing tons of random bits of information I've learned while cr
 
 `SetTextVariable( 0, X)` - Used for the text popup window when receiving an item, where X is the item ID in Hades Workshop.
 
-**Battle Patch - Stealable Items and Enemy Item Drops**
+## **Battle Patch - Stealable Items and Enemy Item Drops**
 
 When adding new custom items to enemy drops via `Battle Patch` you can only have 2 drops total. No idea why this is a limitation, but it is.
 
@@ -20,7 +20,7 @@ Here is an example of stealable items. From LEFT to RIGHT, the RIGHT entry is th
 StealItems: 255 255 255 25023
 StealItemRates: 0 0 0 256
 
-**Battle Patch - Adding CUSTOM STATUS effects to enemy attacks**
+## **Battle Patch - Adding CUSTOM STATUS effects to enemy attacks**
 
 In Hades Workshop, you can't have enemies apply new custom status effects, so you have to do this via the `Battle Patch`. 
 
