@@ -44,12 +44,12 @@ Do note - you must set the `ACCURACY` of the status being applied like any other
 
 This is how you reference a `Custom Status` via Ability Features: `BattleStatus_CustomStatusX` - where X is the ID of the custom status.
 
-`CheckAnyStatus(TargetCurrentStatus, BattleStatus_CustomStatus24)` - Checks to see if the TARGET is currently inflicted with `CustomStatus24`.
+`CheckAnyStatus(TargetCurrentStatus, BattleStatus_CustomStatus24)` - Checks to see if the TARGET is currently inflicted with _CustomStatus24_.
 
-`CheckAnyStatus(CasterCurrentStatus, BattleStatus_CustomStatus22)` - Checks to see if the CASTER is currently inflicted with `CustomStatus22`.
+`CheckAnyStatus(CasterCurrentStatus, BattleStatus_CustomStatus22)` - Checks to see if the CASTER is currently inflicted with _CustomStatus22_.
 
-`RemoveStatuses(TargetCurrentStatus, BattleStatus_Shell, BattleStatus_CustomStatus15)` - Removes `Shell` and `CustomStatus15` from the TARGET.
+`RemoveStatuses(TargetCurrentStatus, BattleStatus_Shell, BattleStatus_CustomStatus15)` - Removes _Shell_ and _CustomStatus15 _from the TARGET.
 
-`CombineStatuses(TargetCurrentStatus, BattleStatus_Regen, BattleStatus_CustomStatus5)` - Applies `Regen` and `CustomStatus5` to the TARGET.
+`CombineStatuses(TargetCurrentStatus, BattleStatus_Regen, BattleStatus_CustomStatus5)` - Applies _Regen_ and _CustomStatus5_ to the TARGET.
 
 `TargetCurrentStatus` and `CasterCurrentStatus` are interchangeable in these examples, depending on if you are trying to apply the status to the CASTER or your TARGET.
