@@ -84,7 +84,14 @@ Ability WhenBattleScriptEnd EvenImmobilized
 [code=Condition] (AbilityId == 118) [/code] // Ability ID of Reis Wind
 [code=CasterCurrentStatus] CombineStatuses(CasterCurrentStatus, BattleStatus_Regen) [/code] // The code for adding Regen
 ```
-
+The `Lancer` ability changes up from one FF game to the next. In FF9, it didn't have a drain component to it. Let's change that. Now `Lancer` will heal Freya for 1/5 of the damage it deals!
+```
+>SA Global+ ~~Lancer HP Leech~~
+Ability WhenBattleScriptEnd EvenImmobilized
+[code=Condition] (AbilityId == 117) && CasterIsPlayer && !TargetIsPlayer && (EffectFlags & (BattleCalcFlags_Miss | BattleCalcFlags_Guard)) == 0 [/code]
+[code=EffectCasterFlags] CalcFlag_HpDamageOrHeal [/code]
+[code=CasterHPDamage] HPDamage / 5 [/code]
+```
 
 ## Ability Features - Custom Statuses
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
