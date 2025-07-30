@@ -61,3 +61,18 @@ This is how you reference a `Custom Status` via Ability Features: `BattleStatus_
 `CombineStatuses(TargetCurrentStatus, BattleStatus_Regen, BattleStatus_CustomStatus5)` - Applies _Regen_ and _CustomStatus5_ to the TARGET.
 
 `TargetCurrentStatus` and `CasterCurrentStatus` are interchangeable in these examples, depending on if you are trying to apply the status to the CASTER or your TARGET.
+
+## **Battle Effects - "Quickfill" the ATB**
+You must have prior knowledge in editing battle effect scripts and using the Memoria.dll compiler. In `Ferny Fantasy IX` I made it so that certain actions didn't fully delete the ATB Gauge, but rather, set it back to a certain amount after the action was taken. This is the code to do so:
+```_v.Target.ChangeRow();
+      if ((_v.Command.AbilityId == (BattleAbilityId)X) && _v.Command.IsATBCommand) //  Where X is the ID of the ability
+      {
+            _v.Caster.AddDelayedModifier(
+            caster => caster.CurrentAtb >= caster.MaximumAtb,
+            caster =>
+      {
+            if (!caster.IsUnderAnyStatus(BattleStatusConst.StopAtb) && caster.CurrentAtb < caster.MaximumAtb * 50 / 100)
+            caster.CurrentAtb += (Int16)(caster.MaximumAtb * 50 / 100); // 50 / 100 means 50% of the ATB gauge is filled. 70 / 100 would mean 70% 
+      }
+    );
+}```
