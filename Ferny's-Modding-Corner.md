@@ -68,7 +68,7 @@ Ability WhenCalcDamage EvenImmobilized
 ```
 Note: If you wanted to increase the "max" that this formula scales to, you would change the `2` in the `(AttackPower * 2)` code to whatever number you wanted. 
 
-## Ability Features - Specific Spell/Ability Damage Scaling
+## Ability Features - Specific Spell/Ability Damage Scaling or bonuses
 Some abilities scale poorly in the game. Here's an easy solution to keep them powerful even as you progress through the game. In this example, I've created a damage scaling factor for Freya's `Jump` and `Trance Jump` abilities. This formula will scale the damage of her `Jumps` based on `3x her current Level` and `Strength`.
 ```
 >SA Global+ ~~ Jump DMG Scaler ~~
@@ -76,6 +76,15 @@ Ability WhenCalcDamage EvenImmobilized
 [code=Condition] AbilityId == 185 || AbilityId == 186 [/code]
 [code=AttackPower] AttackPower + ((AttackPower * (CasterLevel * 3 + CasterStrength)) / 200) [/code]
 ```
+In `Dissidia Final Fantasy Opera Omnia` (RIP), Freya's `Reis Wind` ability had a small initial heal. Let's make it a thing in FF9!
+In `Hades Workshop` change the `Effect` code from `103 - Good Status` to `10 - Magic Heal`. You'll need to add some `POWER` to it, depending on how strong you want the heal to be. Now, in `Ability Features` you'll need to re-add the skill's ability to apply `Regen`:
+```
+>SA Global+ ~~ Reis Wind Regen Application~~
+Ability WhenBattleScriptEnd EvenImmobilized 
+[code=Condition] (AbilityId == 118) [/code] // Ability ID of Reis Wind
+[code=CasterCurrentStatus] CombineStatuses(CasterCurrentStatus, BattleStatus_Regen) [/code] // The code for adding Regen
+```
+
 
 ## Ability Features - Custom Statuses
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
