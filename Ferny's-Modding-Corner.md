@@ -6,7 +6,9 @@ I'm going to be sharing tons of random bits of information I've learned while cr
 
 `AddItem( ConvertRegularItemId(X), 1 )` - Adds a new REGULAR ITEM, where X is the item ID in Hades Workshop.
 
-`SetTextVariable( 0, X)` - Used for the text popup window when receiving an item, where X is the item ID in Hades Workshop.
+`SetTextVariable( 0, X)` - Used for the text popup window for base game items when receiving an item, where X is the item ID in Hades Workshop.
+
+`SetTextVariable( 0, ConvertRegularItemId(X) )` - Used for the text popup window for custom items when receiving an item, where X is the item ID in Hades Workshop.
 
 ## **Battle Patch - Stealable Items and Enemy Item Drops**
 [Battle Patch Wiki](https://github.com/Albeoris/Memoria/wiki/Battle-Patch)
