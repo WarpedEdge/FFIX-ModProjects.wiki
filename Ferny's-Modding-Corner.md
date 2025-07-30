@@ -59,7 +59,7 @@ Ability WhenCalcDamage EvenImmobilized
 [code=DefencePower] DefencePower * 0.90 [/code]
 ```
 
-## **Ability Features - Damage Scaling**
+## **Ability Features - Enemy Damage Scaling**
 Want to add a bit of enemy scaling to your mod without needing to go in and separately edit EVERY single enemy entry? Here's a quick and dirty method that surprisingly works well with the way the vanilla experience was balanced. Obviously, balance and difficulty will vary, so figure out what formula works for you.
 
 In this example, the damage the player takes will scale by about 10% every 5 levels and then cap off at `2x` damage taken at level 50. The damage no longer scales after level 50.
@@ -69,6 +69,15 @@ Ability WhenCalcDamage EvenImmobilized
 [code=AttackPower] Min((AttackPower * 2), (AttackPower * (1 + (TargetLevel/50)))) [/code]
 ```
 Note: If you wanted to increase the "max" that this formula scales to, you would change the `2` in the `(AttackPower * 2)` code to whatever number you wanted. 
+
+## **Ability Features - Specific Spell/Ability Damage Scaling **
+Some abilities scale poorly in the game. Here's an easy solution to keep them powerful even as you progress through the game. In this example, I've created a damage scaling factor for Freya's `Jump` and `Trance Jump` abilities. This formula will scale the damage of her `Jumps` based on `3x her current Level` and `Strength`.
+```
+>SA Global+ ~~ Jump DMG Scaler ~~
+Ability WhenCalcDamage EvenImmobilized
+[code=Condition] AbilityId == 185 || AbilityId == 186 [/code]
+[code=AttackPower] AttackPower + ((AttackPower * (CasterLevel * 3 + CasterStrength)) / 200) [/code]
+```
 
 ## **Ability Features - Custom Statuses**
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
