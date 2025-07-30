@@ -1,6 +1,6 @@
 I'm going to be sharing tons of random bits of information I've learned while creating my **Ferny Fantasy IX** gameplay overhaul mod. From creating new status effects, adding new icons to the game, and full on coding enemy AI.
 
-## **Field Script for adding custom new items to treasure chests and events:**
+## Field Script for adding custom new items to treasure chests and events
 
 `AddItem( ConvertKeyItemId(X), 1 )` - Adds a new KEY ITEM, where X is the item ID in Hades Workshop.
 
@@ -10,7 +10,7 @@ I'm going to be sharing tons of random bits of information I've learned while cr
 
 `SetTextVariable( 0, ConvertRegularItemId(X) )` - Used for the text popup window for custom items when receiving an item, where X is the item ID in Hades Workshop.
 
-## **Battle Patch - Stealable Items and Enemy Item Drops**
+## Battle Patch - Stealable Items and Enemy Item Drops
 [Battle Patch Wiki](https://github.com/Albeoris/Memoria/wiki/Battle-Patch)
 
 When adding new custom items to enemy drops via `Battle Patch` you can only have 2 drops total. No idea why this is a limitation, but it is.
@@ -23,7 +23,7 @@ Here is an example of stealable items. From LEFT to RIGHT, the RIGHT entry is th
 StealItems: 255 255 255 25023
 StealItemRates: 0 0 0 256
 
-## **Battle Patch - Adding CUSTOM STATUS effects to enemy attacks**
+## Battle Patch - Adding CUSTOM STATUS effects to enemy attacks
 
 In Hades Workshop, you can't have enemies apply new custom status effects, so you have to do this via the `Battle Patch`. 
 
@@ -41,7 +41,7 @@ In Hades Workshop, you can't have enemies apply new custom status effects, so yo
 
 Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
 
-## **Ability Features - New Support Abilities**
+## Ability Features - New Support Abilities
 Create an SA or even add a the ability to pierce/ignore a portion of the target's DEFENCE armor during attacks.
 
 This example adds the armor piercing effect to any character with `SA 12` equipped.
@@ -59,7 +59,7 @@ Ability WhenCalcDamage EvenImmobilized
 [code=DefencePower] DefencePower * 0.90 [/code]
 ```
 
-## **Ability Features - Enemy Damage Scaling**
+## Ability Features - Enemy Damage Scaling
 Want to add a bit of enemy scaling to your mod without needing to go in and separately edit EVERY single enemy entry? Here's a quick and dirty method that surprisingly works well with the way the vanilla experience was balanced. Obviously, balance and difficulty will vary, so figure out what formula works for you.
 
 In this example, the damage the player takes will scale by about 10% every 5 levels and then cap off at `2x` damage taken at level 50. The damage no longer scales after level 50.
@@ -70,7 +70,7 @@ Ability WhenCalcDamage EvenImmobilized
 ```
 Note: If you wanted to increase the "max" that this formula scales to, you would change the `2` in the `(AttackPower * 2)` code to whatever number you wanted. 
 
-## **Ability Features - Specific Spell/Ability Damage Scaling **
+## Ability Features - Specific Spell/Ability Damage Scaling
 Some abilities scale poorly in the game. Here's an easy solution to keep them powerful even as you progress through the game. In this example, I've created a damage scaling factor for Freya's `Jump` and `Trance Jump` abilities. This formula will scale the damage of her `Jumps` based on `3x her current Level` and `Strength`.
 ```
 >SA Global+ ~~ Jump DMG Scaler ~~
@@ -79,7 +79,7 @@ Ability WhenCalcDamage EvenImmobilized
 [code=AttackPower] AttackPower + ((AttackPower * (CasterLevel * 3 + CasterStrength)) / 200) [/code]
 ```
 
-## **Ability Features - Custom Statuses**
+## Ability Features - Custom Statuses
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
 
 This is how you reference a `Custom Status` via Ability Features: `BattleStatus_CustomStatusX` - where X is the ID of the custom status.
@@ -94,7 +94,7 @@ This is how you reference a `Custom Status` via Ability Features: `BattleStatus_
 
 `TargetCurrentStatus` and `CasterCurrentStatus` are interchangeable in these examples, depending on if you are trying to apply the status to the CASTER or your TARGET.
 
-## **Battle Effects - "Quickfill" the ATB**
+## Battle Effects - "Quickfill" the ATB
 You must have prior knowledge in editing battle effect scripts and using the Memoria.dll compiler. In `Ferny Fantasy IX` I made it so that certain actions didn't fully delete the ATB Gauge, but rather, set it back to a certain amount after the action was taken. This is the code to do so:
 ```
 if ((_v.Command.AbilityId == (BattleAbilityId)X) && _v.Command.IsATBCommand) //  Where X is the ID of the ability
