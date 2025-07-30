@@ -41,7 +41,13 @@ In Hades Workshop, you can't have enemies apply new custom status effects, so yo
 
 Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
 
-## **Ability Features**
+## **Ability Features - New Support Abilities**
+WIP
+
+## **Ability Features - Damage Scaling**
+WIP
+
+## **Ability Features - Custom Statuses**
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
 
 This is how you reference a `Custom Status` via Ability Features: `BattleStatus_CustomStatusX` - where X is the ID of the custom status.
