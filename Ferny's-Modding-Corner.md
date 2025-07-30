@@ -42,10 +42,33 @@ In Hades Workshop, you can't have enemies apply new custom status effects, so yo
 Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
 
 ## **Ability Features - New Support Abilities**
-WIP
+Create an SA or even add a the ability to pierce/ignore a portion of the target's DEFENCE armor during attacks.
+
+This example adds the armor piercing effect to any character with `SA 12` equipped.
+```
+>SA 12 Penetrator ~~All attacks ignore 5% of Target's Defences~~
+Ability WhenCalcDamage EvenImmobilized
+[code=Condition] CasterIsPlayer && !TargetIsPlayer && (EffectFlags & (BattleCalcFlags_Miss | BattleCalcFlags_Guard)) == 0 [/code]
+[code=DefencePower] DefencePower * 0.95 [/code]
+```
+You can also make it a global modifier and add it to certain abilities without the need for the SA like so:
+```
+>SA Global+ ~~ 10% Armor Pen~~
+Ability WhenCalcDamage EvenImmobilized
+[code=Condition] AbilityId == X [/code] // Where X is the ID of the ability
+[code=DefencePower] DefencePower * 0.90 [/code]
+```
 
 ## **Ability Features - Damage Scaling**
-WIP
+Want to add a bit of enemy scaling to your mod without needing to go in and separately edit EVERY single enemy entry? Here's a quick and dirty method that surprisingly works well with the way the vanilla experience was balanced. Obviously, balance and difficulty will vary, so figure out what formula works for you.
+
+In this example, the damage the player takes will scale by about 10% every 5 levels and then cap off at `2x` damage taken at level 50. The damage no longer scales after level 50.
+```
+>SA GlobalEnemy+ ~~ Player damage taken scaler ~~         
+Ability WhenCalcDamage EvenImmobilized                                                      
+[code=AttackPower] Min((AttackPower * 2), (AttackPower * (1 + (TargetLevel/50)))) [/code]
+```
+Note: If you wanted to increase the "max" that this formula scales to, you would change the `2` in the `(AttackPower * 2)` code to whatever number you wanted. 
 
 ## **Ability Features - Custom Statuses**
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
@@ -64,8 +87,8 @@ This is how you reference a `Custom Status` via Ability Features: `BattleStatus_
 
 ## **Battle Effects - "Quickfill" the ATB**
 You must have prior knowledge in editing battle effect scripts and using the Memoria.dll compiler. In `Ferny Fantasy IX` I made it so that certain actions didn't fully delete the ATB Gauge, but rather, set it back to a certain amount after the action was taken. This is the code to do so:
-```_v.Target.ChangeRow();
-      if ((_v.Command.AbilityId == (BattleAbilityId)X) && _v.Command.IsATBCommand) //  Where X is the ID of the ability
+```
+if ((_v.Command.AbilityId == (BattleAbilityId)X) && _v.Command.IsATBCommand) //  Where X is the ID of the ability
       {
             _v.Caster.AddDelayedModifier(
             caster => caster.CurrentAtb >= caster.MaximumAtb,
@@ -75,4 +98,4 @@ You must have prior knowledge in editing battle effect scripts and using the Mem
             caster.CurrentAtb += (Int16)(caster.MaximumAtb * 50 / 100); // 50 / 100 means 50% of the ATB gauge is filled. 70 / 100 would mean 70% 
       }
     );
-}```
+}
