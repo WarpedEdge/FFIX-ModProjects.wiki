@@ -39,7 +39,7 @@ AddStatusNo: 1017 <--- This is the code that applies the status effect to his at
 ```
 Do note - you must set the `ACCURACY` of the status being applied like any other status effect in Hades Workshop. 
 
-## Ability Features - New Support Abilities
+## Ability Features - New/Edited Support Abilities
 Create an SA or even add a the ability to pierce/ignore a portion of the target's DEFENCE armor during attacks.
 
 This example adds the armor piercing effect to any character with `SA 12` equipped.
@@ -55,6 +55,13 @@ You can also make it a global modifier and add it to certain abilities without t
 Ability WhenCalcDamage EvenImmobilized
 [code=Condition] AbilityId == X [/code] // Where X is the ID of the ability
 [code=DefencePower] DefencePower * 0.90 [/code]
+```
+
+In `FernyFantasyIX`, I stopped `Chemist` from doubling the heals from `Auto-Potion` for #BalanceReasons.
+```
+>SA 27 Chemist
+Ability WhenCalcDamage EvenImmobilized
+[code=Condition] (ScriptId == 69 || ScriptId == 70) && (CommandId != BattleCommandId_AutoPotion) [/code]
 ```
 
 ## Ability Features - Enemy Damage Scaling
