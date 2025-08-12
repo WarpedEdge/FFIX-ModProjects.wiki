@@ -102,6 +102,20 @@ Ability WhenBattleScriptEnd EvenImmobilized
 [code=CasterHPDamage] HPDamage / 5 [/code]
 ```
 
+This one is pretty cool. This allows the animation that plays to change as the caster levels up. 
+
+The animations are:
+*  **436** if the caster's level is higher than 50.
+* **125** if the caster's level is higher than 25, but lower than 50.
+* **-1** this means the default entry for anything below level 25.
+
+The animation ID's can be found here: https://github.com/Albeoris/Memoria/blob/main/Assembly-CSharp/Memoria/Data/Battle/SpecialEffect.cs
+
+```
+>AA 35073 Rebuke - Animation changer
+[code=SpecialEffect] CasterLevel > 50 ? 436: (CasterLevel > 25 ? 125 : -1) [/code]
+```
+
 ## Ability Features - Custom Statuses
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
 
