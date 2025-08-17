@@ -101,7 +101,7 @@ Ability WhenBattleScriptEnd EvenImmobilized
 [code=EffectCasterFlags] CalcFlag_HpDamageOrHeal [/code]
 [code=CasterHPDamage] HPDamage / 5 [/code]
 ```
-
+## Ability Features - Change a spell's animation as a character levels up
 This one is pretty cool. This allows the animation that plays to change as the caster levels up. 
 
 The animations are:
@@ -115,6 +115,18 @@ The animation ID's can be found here: https://github.com/Albeoris/Memoria/blob/m
 >AA 35073 Rebuke - Animation changer
 [code=SpecialEffect] CasterLevel > 50 ? 436: (CasterLevel > 25 ? 125 : -1) [/code]
 ```
+## Ability Features - Allow Magic Spells to Critically Strike
+Physical attacks can crit, but Magical spells cannot. Let's fix that with this code:
+```
+>SA Global+ ~~ Magical Crit BASE ~~
+Ability WhenBattleScriptStart EvenImmobilized
+[code=Condition] ((AbilityCategory & 16) != 0) && (GetRandom(0, 100) < (CHANCE TO CRIT FORMULA GOES HERE) [/code]
+[code=EffectTargetFlags] EffectTargetFlags | CalcFlag_Critical [/code]
+Ability WhenBattleScriptEnd EvenImmobilized
+[code=Condition] ((AbilityCategory & 16) != 0) && (EffectTargetFlags & CalcFlag_Critical) != 0 [/code]
+[code=HPDamage] HPDamage * (DAMAGE MULTIPLIER HERE) [/code]
+```
+In Vanilla FF9, Critical Hits deal 2x damage, but Magic has some pretty nice modifiers to them, so you probably don't want to double the damage a magical critical hit deals. I found adding about 30% more damage to a magical critical hit to be a nice middle ground: `[code=HPDamage] HPDamage * 1.3 [/code]`
 
 ## Ability Features - Custom Statuses
 [Ability Features Wiki](https://github.com/Albeoris/Memoria/wiki/Supporting-ability-features)
