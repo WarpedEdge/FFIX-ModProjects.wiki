@@ -66,6 +66,15 @@ Ability WhenCalcDamage EvenImmobilized
 [code=Condition] (ScriptId == 69 || ScriptId == 70) && (CommandId != BattleCommandId_AutoPotion) [/code]
 ```
 
+When using the AA [Patch] feature, you have to use a different syntax to check if a character has a current status effect than the one used in SA features. The code below shows you an example of it in action: 
+
+SA Version: `CheckAnyStatus(CasterCurrentStatus, BattleStatus_STATUSIDHERE)`
+AA Version: `CheckAnyStatus(GetUnitProperty(CharacterId_CHARACTERIDHERE, 'CurrentStatus'), BattleStatus_STATUSIDHERE)`
+```
+>AA 148 Base Chi Strike -> Trance Chi Strike
+[code=Patch] CheckAnyStatus(GetUnitProperty(CharacterId_Amarant, 'CurrentStatus'), BattleStatus_Trance) ? 35038 : -1 [/code]
+```
+
 ## Ability Features - Enemy Damage Scaling
 Want to add a bit of enemy scaling to your mod without needing to go in and separately edit EVERY single enemy entry? Here's a quick and dirty method that surprisingly works well with the way the vanilla experience was balanced. Obviously, balance and difficulty will vary, so figure out what formula works for you.
 
