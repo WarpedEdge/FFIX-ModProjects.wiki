@@ -69,7 +69,10 @@ Ability WhenCalcDamage EvenImmobilized
 When using the AA [Patch] feature, you have to use a different syntax to check if a character has a current status effect than the one used in SA features. The code below shows you an example of it in action: 
 
 SA Version: `CheckAnyStatus(CasterCurrentStatus, BattleStatus_STATUSIDHERE)`
+
 AA Version: `CheckAnyStatus(GetUnitProperty(CharacterId_CHARACTERIDHERE, 'CurrentStatus'), BattleStatus_STATUSIDHERE)`
+
+In the example below, Amarant's new single target `Chi Strike` is replaced with his multi-target hitting version when he is in Trance.
 ```
 >AA 148 Base Chi Strike -> Trance Chi Strike
 [code=Patch] CheckAnyStatus(GetUnitProperty(CharacterId_Amarant, 'CurrentStatus'), BattleStatus_Trance) ? 35038 : -1 [/code]
